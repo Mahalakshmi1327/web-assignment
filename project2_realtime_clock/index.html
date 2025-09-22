@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Real-time Clock + Framework Comparison</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;display:flex;gap:24px;flex-direction:column;align-items:center;padding:30px;background:#f7fafc}
+    .clock{font-size:48px;font-weight:700;padding:20px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+    .tz{font-size:14px;color:#6b7280}
+    .comparison{max-width:900px;background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    pre{white-space:pre-wrap;background:#0f172a;color:#fff;padding:12px;border-radius:6px;overflow:auto}
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="tz" id="tz">Timezone: Local</div>
+
+  <section class="comparison">
+    <h2>Comparison: React vs Angular (brief)</h2>
+    <ul>
+      <li><strong>Architecture:</strong> React is a library (component-based, virtual DOM). Angular is a full framework (MVC-ish, dependency injection, complete toolset).</li>
+      <li><strong>Features:</strong> React focuses on UI with numerous ecosystem choices (routing, state libs). Angular provides built-in routing, forms, HTTP, DI, and CLI.</li>
+      <li><strong>Use cases:</strong> React is great for flexible projects, integrating into existing apps. Angular suits large enterprise apps needing standardized structure.</li>
+    </ul>
+    <h3>Short pros & cons</h3>
+    <ul>
+      <li><strong>React:</strong> Lightweight, gentle learning curve for JS devs, large ecosystem. Can require choosing extra libraries.</li>
+      <li><strong>Angular:</strong> Batteries included, opinionated, steeper learning curve, strong TypeScript-first experience.</li>
+    </ul>
+    <h3>More details (architecture/features/use-cases)</h3>
+    <pre id="more">Loading comparison...</pre>
+  </section>
+
+  <script>
+    // Real-time clock updating every 200ms for smooth seconds change
+    function updateClock(){
+      const el = document.getElementById("clock");
+      const tz = document.getElementById("tz");
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2,'0');
+      const mins = String(now.getMinutes()).padStart(2,'0');
+      const secs = String(now.getSeconds()).padStart(2,'0');
+      const ms = String(now.getMilliseconds()).padStart(3,'0');
+      el.textContent = `${hrs}:${mins}:${secs}.${ms.slice(0,2)}`; // show centiseconds
+      tz.textContent = `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+    }
+    setInterval(updateClock, 200);
+    updateClock();
+
+    // Populate detailed comparison (static content)
+    document.getElementById('more').textContent = `React (by Facebook)
+
+- Architecture: Component-driven, Virtual DOM, uni-directional data flow.
+- Language: JavaScript/TypeScript supported.
+- Tooling: Create React App / Vite, many state management choices (Redux, Zustand, Recoil).
+- Strengths: Flexibility, gentle entry for JS devs, huge ecosystem and community.
+- Limitations: Requires more decisions (routing, forms, state), no official 'everything' package.
+
+Angular (by Google)
+
+- Architecture: Full framework with Modules, Components, Services; uses real DOM but change detection with zones; Dependency Injection built-in.
+- Language: TypeScript-first (recommended).
+- Tooling: Angular CLI provides scaffolding, testing, builds; RxJS heavy use.
+- Strengths: Batteries included (routing, forms, HTTP, DI), consistent structure for large teams and enterprise apps.
+- Limitations: Steeper learning curve, more opinionated and heavier runtime bundle if not optimized.
+
+Use cases summary:
+- Use React when you want flexibility, smaller learning friction for JS devs, or to progressively enhance parts of a page.
+- Use Angular when building large enterprise-grade single-page applications that benefit from opinionated structure and built-in features.`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Styling Techniques Showcase</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Styling Techniques Showcase</h1>
+    <p>Examples: inline, internal, external, CSS variables, Flexbox, Grid, and animations</p>
+  </header>
+
+  <section class="card inline-example">
+    <h2>Inline Styles</h2>
+    <p style="color: darkgreen; font-weight: 700;">This paragraph is styled with inline styles.</p>
+  </section>
+
+  <section class="card internal-example">
+    <h2>Internal Styles (in &lt;style&gt;)</h2>
+    <div class="internal-box">Box using internal stylesheet defined in this file (see &lt;style&gt;).</div>
+  </section>
+
+  <section class="card external-example">
+    <h2>External Styles (styles.css)</h2>
+    <div class="external-box">Box styled from external stylesheet (styles.css)</div>
+  </section>
+
+  <section class="card css-vars">
+    <h2>CSS Variables</h2>
+    <div class="vars-box">This box uses CSS variables for theming.</div>
+  </section>
+
+  <section class="card layout-demo">
+    <h2>Layout: Flexbox & Grid</h2>
+    <div class="flex-row">
+      <div class="flex-item">Flex 1</div>
+      <div class="flex-item">Flex 2</div>
+      <div class="flex-item">Flex 3</div>
+    </div>
+    <div class="grid-demo">
+      <div class="grid-item">Grid A</div>
+      <div class="grid-item">Grid B</div>
+      <div class="grid-item">Grid C</div>
+      <div class="grid-item">Grid D</div>
+    </div>
+  </section>
+
+  <section class="card animation-demo">
+    <h2>Transitions & Animations</h2>
+    <button class="btn-grow">Hover me</button>
+    <div class="pulse"></div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Created as assignment sample.</p>
+  </footer>
+
+  <style>
+  /* Internal stylesheet example */
+  .internal-box {
+    padding: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255,240,200,1), rgba(240,240,255,1));
+    border: 1px dashed #ccc;
+  }
+  </style>
+</body>
+</html>
